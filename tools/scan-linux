@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# != 3 || ( "$1" != balong-map && "$1" != signatures ) ]]; then
+    echo "Usage: tools/scan-linux {balong-map|signatures} DEVICE UPDATE.BIN" >&2
+    exit 2
+fi
+
+root=$(cd "$(dirname "$0")/.." && pwd -P)
+input=$(python3 -c 'from pathlib import Path; import sys; print(Path(sys.argv[1]).resolve(strict=True))' "$3")
+if [[ ! -f "$input" ]]; then
+    echo "Input must be a regular file." >&2
+    exit 2
+fi
+if [[ "$root$input" == *,* || "$root$input" == *'"'* || "$root$input" == *$'\n'* ]]; then
+    echo 'Bind mount paths must avoid commas, double quotes and newlines.' >&2
+    exit 2
+fi
+
+exec docker run --rm --pull never --platform linux/arm64 --network none \
+    --read-only --cap-drop ALL --security-opt no-new-privileges \
+    --memory 1g --cpus 2 --pids-limit 128 \
+    --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m \
+    --mount "type=bind,source=$input,target=/sample.bin,readonly" \
+    --mount "type=bind,source=$root/routerlab,target=/lab/routerlab,readonly" \
+    --workdir /lab nexa-router-lab:phase1 python3 -B -c '
+import json
+import subprocess
+import sys
+
+mode, device = sys.argv[1:]
+commands = {
+    "balong-map": ["balong_flash", "-m", "/sample.bin"],
+    "signatures": ["binwalk", "/sample.bin"],
+}
+report = json.loads(subprocess.check_output(
+    [sys.executable, "-B", "-m", "routerlab", "--device", device, "/sample.bin"]
+))
+if report["kind"] != "update-image":
+    sys.exit("Select the recorded standalone update image for this tool.")
+if mode == "balong-map" and report["platform"] != "Balong Hi6921":
+    sys.exit("BalongFlash map mode is only validated for the Hi6921 sample.")
+try:
+    sys.exit(subprocess.run(commands[mode], timeout=120).returncode)
+except subprocess.TimeoutExpired:
+    sys.exit("Inspection exceeded the 120-second tool timeout.")
+' "$1" "$2"

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# != 3 || ( "$1" != balong-map && "$1" != signatures ) ]]; then
+    echo "Usage: tools/scan-vm {balong-map|signatures} DEVICE UPDATE.BIN" >&2
+    exit 2
+fi
+
+input=$(realpath -- "$3")
+cd "$(dirname "$0")/.."
+report=$(python3 -B -m routerlab --device "$2" "$input")
+kind=$(python3 -c 'import json, sys; print(json.load(sys.stdin)["kind"])' <<< "$report")
+if [[ "$kind" != update-image ]]; then
+    echo "Select the standalone update image." >&2
+    exit 2
+fi
+
+case "$1" in
+    balong-map)
+        if [[ "$2" != huawei-b310s-925-slt ]]; then
+            echo "BalongFlash map mode is only configured for the Huawei sample." >&2
+            exit 2
+        fi
+        command=("$HOME/.local/bin/balong_flash" -m "$input")
+        ;;
+    signatures) command=("$HOME/.cargo/bin/binwalk" "$input") ;;
+esac
+
+exec sudo systemd-run --quiet --wait --pipe --collect --uid="$(id -u)" --gid="$(id -g)" \
+    --property=PrivateNetwork=yes --property=NoNewPrivileges=yes \
+    --property=ProtectSystem=strict --property=PrivateDevices=yes \
+    --property=MemoryMax=1G --property=RuntimeMaxSec=120 --working-directory=/ \
+    -- "${command[@]}"

@@ -221,3 +221,42 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Keep local research inputs and outputs out of Git.
+/.local/
+/firmware/
+/extracted/
+/artifacts/
+/reports/
+/credentials/
+/secrets/
+/.codebase-memory/
+.DS_Store
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.[bB][iI][nN]
+*.[iI][mM][gG]
+*.[eE][lL][fF]
+*.[eE][xX][eE]
+*.[dD][lL][lL]
+*.[rR][oO][mM]
+*.squashfs
+*.ubi
+*.ubifs
+*.jffs2
+*.7[zZ]
+*.[zZ][iI][pP]
+*.rar
+*.tar
+*.tgz
+*.gz
+*.xz
+*.gpr
+*.rep/
+*.doc
+*.docx
+*.xlsx
+*.pdf
