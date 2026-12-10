@@ -222,8 +222,16 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# Built prototype binaries.
+/prototypes/**/hello
+/prototypes/**/hello-arm32
+/prototypes/**/nexa-probe-arm32
+/prototypes/**/dist/
+/prototypes/**/*.o
+
 # Keep local research inputs and outputs out of Git.
 /.local/
+/experiments/
 /firmware/
 /extracted/
 /artifacts/

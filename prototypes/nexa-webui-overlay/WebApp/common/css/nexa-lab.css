@@ -1,0 +1,121 @@
+:root {
+  --nexa-ink: #12212b;
+  --nexa-paper: #f3efe6;
+  --nexa-accent: #0f6d56;
+  --nexa-line: rgba(18, 33, 43, 0.14);
+  --nexa-glow: #d9ecff;
+}
+
+* { box-sizing: border-box; }
+
+body.nexa-page {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  color: var(--nexa-ink);
+  background:
+    radial-gradient(circle at top right, var(--nexa-glow), transparent 42%),
+    linear-gradient(160deg, #f7f4ee 0%, #e7eef2 55%, #dfe8e4 100%);
+}
+
+.nexa-hero {
+  padding: 4.5rem 1.5rem 2rem;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.nexa-brand {
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.nexa-hero h1 {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 600;
+}
+
+.nexa-lead {
+  margin: 0.9rem 0 0;
+  max-width: 28rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.nexa-main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.nexa-panel {
+  border-top: 1px solid var(--nexa-line);
+  padding-top: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.nexa-panel h2 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.nexa-facts {
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.nexa-facts > div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--nexa-line);
+}
+
+.nexa-facts dt {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.nexa-facts dd {
+  margin: 0;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+}
+
+.nexa-note {
+  margin-top: 1.5rem;
+  color: var(--nexa-accent);
+  font-size: 0.95rem;
+}
+
+.nexa-source {
+  margin: 1rem 0 0;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+.nexa-source-mock {
+  color: #6b5a3c;
+}
+
+.nexa-source-real {
+  color: var(--nexa-accent);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .nexa-facts > div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}

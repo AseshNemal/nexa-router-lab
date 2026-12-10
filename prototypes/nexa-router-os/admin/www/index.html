@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Nexa Router OS</title>
+  <link rel="stylesheet" href="nexa.css"/>
+</head>
+<body>
+  <header class="hero">
+    <p class="brand">Nexa</p>
+    <h1>Router OS</h1>
+    <p class="lede">On-device administration seed for Balong Hi6921 CPE.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Status</h2>
+      <p>Live CGI (busybox httpd):</p>
+      <ul>
+        <li><a href="/cgi-bin/status.cgi"><code>/cgi-bin/status.cgi</code></a> — install / exec clues</li>
+        <li><a href="/cgi-bin/vpn.cgi"><code>/cgi-bin/vpn.cgi</code></a> — L2TP / V2Ray helpers</li>
+        <li><a href="/cgi-bin/net.cgi"><code>/cgi-bin/net.cgi</code></a> — ifaces / net-verify</li>
+        <li><a href="/cgi-bin/sim.cgi"><code>/cgi-bin/sim.cgi</code></a> — SIM snapshot / APN notes</li>
+      </ul>
+      <p>Snapshots written by install/bootstrap:</p>
+      <ul>
+        <li><a href="status.txt">status.txt</a> — host snapshot</li>
+        <li><a href="verify.txt">verify.txt</a> — seed PASS/FAIL</li>
+        <li><a href="net-verify.txt">net-verify.txt</a> — networking helpers</li>
+        <li><a href="identity.txt">identity.txt</a> — install identity</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Networking</h2>
+      <p>Prefer stock L2TP. Optional V2Ray only when free space allows (use <code>/online/nexa</code>). CGI pages are read-only; tunnels are not started from the UI.</p>
+      <ul>
+        <li><code>scripts/nexa-vpn-l2tp.sh prepare|status</code></li>
+        <li><code>scripts/nexa-net-custom.sh</code> — NAT skeleton (example)</li>
+        <li><code>scripts/nexa-net-verify.sh</code> — PASS/FAIL proof</li>
+        <li><code>NEXA_ROOT=/online/nexa NEXA_V2RAY_BIN=… scripts/nexa-v2ray.sh prepare</code></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Install</h2>
+      <p>After Channel C Login success (Mac serving <code>--serve-http</code>):</p>
+      <ul>
+        <li>Pull <code>nexa-channel-c-bootstrap.sh</code> then <code>sh /online/boot.sh &lt;mac_ip&gt;</code></li>
+        <li>Or: <code>NEXA_ROOT=/online/nexa sh scripts/nexa-install.sh</code></li>
+        <li>Admin server: <code>sh admin/nexa-admin.sh start</code> (LAN <code>:8088</code>)</li>
+      </ul>
+    </section>
+    <section>
+      <h2>RF / SIM</h2>
+      <p>CPE class is TDD B38/B40. Prefer SLT or fixed-wireless TDD SIMs after an official unlock. This page never submits SIM-lock codes.</p>
+    </section>
+    <section>
+      <h2>Safety</h2>
+      <p>LAN-only. No NV writes, no firmware flash, no SIM unlock from this UI.</p>
+    </section>
+  </main>
+</body>
+</html>

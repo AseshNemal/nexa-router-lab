@@ -26,8 +26,19 @@
 
 Partition names follow the upstream BalongFlash code table. The supplied images and all generated reports stay local. The System archive lists 72 symlinks, recorded in `architecture.json`. Archive contents show that programs are packaged. Their boot order, runtime activation and deployed mount layout remain unverified. [BalongFlash code table](https://github.com/forth32/balongflash/blob/bf43faa4b5f60205a7950b8ecee5fe81a3226239/ptable.c)
 
+## Architecture follow-up (static, host macOS arm64)
+
+- Userspace ELF samples in System/APP are ELF32 little-endian ARM. APP services such as `webserver` and `atproxy` are dynamically linked and need vendor libraries including `libwebsdk.so` and `libplatform.so`.
+- `System/etc/autorun.sh` launches `NwInquire` and `/etc/huawei_process_start`. That script starts `mlogserver`, `netmgrd`, `npdaemon` and `syswatch`; it does not exec `webserver` directly.
+- VxWorks payload begins with a `VXWORKS` tag and embeds a gzip member named `balong_modem.bin`. Kernel remains Linux 3.4.5 inside the Huawei `KERNEL` wrapper.
+- BalongFlash `pheader` is 98 bytes. Bytes after that fixed header are **CRC-16 payload checksum blocks** (`blocksize` = 4096 on this sample), verified for all 11 partitions. They are integrity checksums, not cryptographic signatures.
+- Fastboot payload embeds a **3222-byte** cryptographic signature region ending with marker `0xffaaaffa`. The public-key hash extracted by the BalongFlash rule is `778A8D175E602B7B779D9E05C330B5279B0661BF2EED99A20445B366D63DD697`. Deployable modified images stay blocked because this signature is preserved, not regenerated.
+- Unmodified full-container reconstruction matches the original image SHA-256 exactly.
+- CPIO memory and filesystem round-trips for System, APP and WEBUI match original partition bytes. System materializes all **72** symbolic links via `cpio-manifest.json`.
+- WebUI inventory from JS plus `authority.xml` yields about 300 endpoints. Auth uses `SessionID`, `__RequestVerificationToken`, `/api/user/login` and `/api/webserver/token`. SIM-lock UI uses `/api/pin/simlock` and `/api/pin/verify-simlock`. Authorized unlock eligibility on the physical unit remains unverified. See [recovery research](recovery-b310s-925.md).
+
 ## Recovery and future work
 
 Recovery is unverified for this hardware. Record the physical model and board revision from device documentation before paired analysis. Obtain the carrier or manufacturer recovery procedure and an independently authenticated recovery image before considering any write operation. Keep recovery material and any device-unique backups private. If a device fails during a later authorized experiment, stop further writes until the failure and recovery path are established.
 
-Use verified executable metadata to guide future static analysis in Ghidra. Use that evidence to scope portable networking software, a boot-chain study and an isolated custom Linux feasibility experiment. Evaluate official carrier support for SIM unlocking on the stock firmware and document the supported workflow before considering firmware changes. SIM-lock behavior and unlock eligibility are unverified.
+Use verified executable metadata to guide future static analysis in Ghidra. Prefer modular userspace work under `/app` over full OS replacement. Do not regenerate Balong header extensions or flash images until the signature algorithm and recovery path are understood. Evaluate official carrier support for SIM unlocking on the stock firmware before considering firmware changes.

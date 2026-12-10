@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nexa Router Lab</title>
+<link rel="stylesheet" href="../css/nexa-lab.css" />
+</head>
+<body class="nexa-page">
+  <header class="nexa-hero">
+    <p class="nexa-brand">Nexa</p>
+    <h1>Router Lab</h1>
+    <p class="nexa-lead">Local dashboard for modular firmware research. Source labels mark mock vs real-device data.</p>
+    <p id="nexa-source" class="nexa-source" aria-live="polite">Detecting data source…</p>
+  </header>
+
+  <main class="nexa-main">
+    <section class="nexa-panel" aria-labelledby="device-heading">
+      <h2 id="device-heading">Device</h2>
+      <dl id="nexa-device" class="nexa-facts"></dl>
+    </section>
+
+    <section class="nexa-panel" aria-labelledby="link-heading">
+      <h2 id="link-heading">Connection</h2>
+      <dl id="nexa-link" class="nexa-facts"></dl>
+    </section>
+
+    <section class="nexa-panel" aria-labelledby="net-heading">
+      <h2 id="net-heading">Network</h2>
+      <dl id="nexa-network" class="nexa-facts"></dl>
+    </section>
+
+    <section class="nexa-panel" aria-labelledby="sim-heading">
+      <h2 id="sim-heading">SIM</h2>
+      <dl id="nexa-sim" class="nexa-facts"></dl>
+    </section>
+
+    <section class="nexa-panel" aria-labelledby="compat-heading">
+      <h2 id="compat-heading">Compatibility</h2>
+      <dl id="nexa-compat" class="nexa-facts"></dl>
+    </section>
+
+    <p class="nexa-note">Non-deployable overlay. Mock `/api/*` responses never mutate a router. Real diagnostics come from a prior read-only `--diagnose` capture attached at preview time.</p>
+  </main>
+
+  <script src="../js/nexa-info.js"></script>
+</body>
+</html>
